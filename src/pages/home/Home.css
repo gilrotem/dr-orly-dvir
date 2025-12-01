@@ -1,0 +1,370 @@
+.home_page_wapper .ouilate_green_btn {
+    padding: 7px 30px;
+    font-weight: 500;
+    color: #191927;
+    border: 2px solid #8bbf7b;
+    border-radius: 30px;
+    font-family: "Noto_Sans";
+    font-size: 16px;
+}
+
+.home_page_wapper .nav_black_btn {
+    padding: 11px 30px;
+    font-weight: 500;
+    color: #191927;
+    border: 1px solid #191927;
+    border-radius: 30px;
+    font-family: "Noto_Sans";
+    font-size: 16px;
+    cursor: pointer;
+    width: 130px;
+    transition: all 0.5s ease;
+}
+
+.name_mask {
+    margin-right: 60px;
+}
+
+/* HOVER */
+.home_page_wapper .nav_black_btn:hover {
+    border-color: red;
+    color: red;
+    font-weight: 700;
+    scale: 1.05;
+}
+
+/* main logo css */
+
+.logo_text_wrapper {
+    display: flex;
+    /* flex-direction: column; */
+    align-items: center;
+    direction: rtl;
+    overflow: hidden;
+    width: 700px;
+    padding-bottom: 10px;
+    justify-content: center;
+}
+
+.logo_text {
+    font-family: "Noto_Sans";
+    color: #ff7b75;
+    font-weight: 500;
+    font-size: 100px;
+    line-height: 0.65;
+    opacity: 0;
+    position: relative;
+    white-space: nowrap;
+}
+
+.logo_text::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -10%;
+    width: 120%;
+    height: 100%;
+    z-index: 2;
+    transform: translateX(0);
+}
+
+.logo_top {
+    animation: slideInRight 2.5s ease forwards;
+    animation-delay: 1s;
+}
+.logo_top::before {
+    animation: wipeRight 2.5s ease forwards;
+    animation-delay: 1s;
+}
+
+.logo_bottom {
+    animation: slideInLeft 2.5s ease forwards;
+    animation-delay: 1s;
+}
+.logo_bottom::before {
+    animation: wipeLeft 2.5s ease forwards;
+    animation-delay: 1s;
+}
+
+/* ANIMATIONS */
+@keyframes slideInRight {
+    0% {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+/* Text enters from LEFT → RIGHT */
+@keyframes slideInLeft {
+    0% {
+        transform: translateX(-120%);
+        opacity: 0;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-20px);
+        opacity: 1;
+    }
+}
+/* WHITE "PATTA" goes away from RIGHT → LEFT */
+@keyframes wipeRight {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-130%);
+    }
+}
+/* WHITE "PATTA" goes away from LEFT → RIGHT */
+@keyframes wipeLeft {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(130%);
+    }
+}
+
+.logo_p {
+    opacity: 0;
+    transform: translateY(40px);
+    animation:
+        slideUp 2s ease forwards,
+        centerReveal 2s ease forwards;
+    animation-delay: 1s;
+    clip-path: inset(0 50% 0 50%);
+    font-size: 22px;
+}
+
+@keyframes slideUp {
+    0% {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes centerReveal {
+    0% {
+        clip-path: inset(0 50% 0 50%);
+    }
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* arrow animation */
+
+.arrow_bounce {
+    animation: bounceArrow 3s ease-in-out infinite;
+}
+
+@keyframes bounceArrow {
+    0% {
+        transform: translateY(0px);
+    }
+    30% {
+        transform: translateY(20px);
+    }
+    40% {
+        transform: translateY(20px);
+    }
+    70% {
+        transform: translateY(0px);
+    }
+    80% {
+        transform: translateY(0px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* hero title */
+
+.hero_mask {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.hero_title {
+    opacity: 0;
+    transform: translateY(120px);
+    animation-delay: 0.8s;
+    line-height: 0.85;
+}
+
+.hero_title.animate {
+    animation: slideBlockUp 2.8s ease forwards;
+}
+
+/* KEYFRAMES */
+
+@keyframes slideBlockUp {
+    0% {
+        opacity: 0;
+        transform: translateY(120px);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+.psycothearapy_image_div {
+    height: 220px;
+    min-width: 200px;
+}
+
+.psycothearapy_image_div img {
+    /* min-width: 300px; */
+    height: 100%;
+    width: 100%;
+}
+
+.hero_image {
+    opacity: 0;
+    transform: translateY(120px);
+}
+
+.hero_image.animate {
+    animation: slideBlockUp 2.8s ease forwards;
+}
+
+.logo_p {
+    text-align: left !important;
+    /* direction: rtl; */
+    width: fit-content;
+    width: 80%;
+    margin-top: 8px;
+    font-size: 20px;
+    margin-left: 30px;
+}
+
+@media (max-width: 1024px) {
+    .logo_text {
+        font-size: 70px;
+    }
+    .logo_p {
+        font-size: 18px;
+        margin-left: 115px;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo_text {
+        font-size: 52px;
+    }
+    .logo_p {
+        font-size: 16px;
+        margin-left: 167px;
+    }
+
+    .psycothearapy_image_div {
+        width: 50%;
+        height: 300px;
+    }
+
+    .psycothearapy_image_div img {
+        object-fit: contain;
+    }
+}
+
+@media (max-width: 600px) {
+    .logo_text_wrapper {
+        width: 100%;
+    }
+    .logo_text {
+        font-size: 36px;
+    }
+    .logo_p {
+        font-size: 20px;
+        margin-left: 0px;
+        width: 100%;
+    }
+
+    .name_mask {
+        margin-right: 0px;
+    }
+
+    .hero_mask {
+        flex-direction: column;
+    }
+
+    .psycothearapy_image_div {
+        width: 100%;
+    }
+
+    @keyframes slideInLeft {
+        0% {
+            transform: translateX(-120%);
+            opacity: 0;
+        }
+        60% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateX(-10px);
+            opacity: 1;
+        }
+    }
+}
+
+/* TEXT bottom → top */
+.section_text {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+}
+.section_text.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* IMG left → right */
+.section_img {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 1s ease;
+}
+.section_img.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* BUTTON top → down */
+.section_btn {
+    opacity: 0;
+    transform: translateY(-40px);
+    transition: all 1s ease;
+}
+.section_btn.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+.hero-bg {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top;
+}

@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+
+@font-face {
+  font-family: "Noto_Sans";
+  src: url("/public/font/Noto_Sans_Hebrew/NotoSansHebrew-VariableFont_wdth\,wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+
+.noto-sans {
+  font-family: "Noto_Sans";
+}
