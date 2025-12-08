@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "מאמר 1",
+    "image": "/images/Articles-1.png",
+    "description": "תיאור המאמר"
+  },
+  {
+    "id": 2,
+    "title": "מאמר 2",
+    "image": "/images/Articles-2.png",
+    "description": "תיאור המאמר"
+  },
+  {
+    "id": 3,
+    "title": "מאמר 3",
+    "image": "/images/Articles-3.png",
+    "description": "תיאור המאמר"
+  }
+]

@@ -6,6 +6,16 @@ import "swiper/css";
 import ContactPopup from "../Contact/Contact";
 import { Link } from "react-router-dom";
 
+interface Book {
+  id: number;
+  title: string;
+  year: string;
+  description: string;
+  image: {
+    url: string;
+  };
+}
+
 export interface SlideSection {
   year: string;
   label: string;
@@ -111,6 +121,7 @@ export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenModal, setIsOpenModal] = useState(false);
   const [image, setImage] = useState("/home/hero2_bg.png");
+  const [books, setBooks] = useState<Book[]>([]);
 
   useEffect(() => {
     const title: any = document.querySelector(".hero_title");
@@ -166,6 +177,44 @@ export default function Home() {
     updateImage();
     window.addEventListener("resize", updateImage);
     return () => window.removeEventListener("resize", updateImage);
+  }, []);
+
+  useEffect(() => {
+    fetch('/data/books.json')
+      .then(res => res.json())
+      .then(data => {
+        setBooks(data.map((book: any) => ({
+          ...book,
+          image: { url: book.image }
+        })));
+      })
+      .catch(error => {
+        console.error('Error loading books:', error);
+        // Fallback data
+        setBooks([
+          {
+            id: 1,
+            title: "רק לי זה קורה?",
+            year: "הוצאה עצמית, 2019.",
+            description: "",
+            image: { url: "/home/card_img_1.png" },
+          },
+          {
+            id: 2,
+            title: "שלוש הנסיכות והאיש הנדיר",
+            year: "אמציה הוצאת ספרים, 2017.",
+            description: "",
+            image: { url: "/home/card_img_2.png" },
+          },
+          {
+            id: 3,
+            title: "ניהול שירותי רווחה בישראל",
+            year: "הוצאת כרמל, ידיעות ספרים, 2023.",
+            description: "",
+            image: { url: "/home/card_img_3.png" },
+          },
+        ]);
+      });
   }, []);
 
   return (
@@ -455,35 +504,19 @@ export default function Home() {
             >
               <button className="ouilate_green_btn mb-5">ספרים</button>
               <div className="grid md:grid-cols-3 gap-10">
-                {[
-                  {
-                    img: "/home/card_img_1.png",
-                    title: "רק לי זה קורה?",
-                    year: "הוצאה עצמית, 2019.",
-                  },
-                  {
-                    img: "/home/card_img_2.png",
-                    title: "שלוש הנסיכות והאיש הנדיר",
-                    year: "אמציה הוצאת ספרים, 2017.",
-                  },
-                  {
-                    img: "/home/card_img_3.png",
-                    title: "ניהול שירותי רווחה בישראל",
-                    year: "הוצאת כרמל, ידיעות ספרים, 2023.",
-                  },
-                ].map((b, i) => (
-                  <div key={i}>
+                {books.map((b) => (
+                  <div key={b.id}>
                     {/* Card Image */}
                     <div className="relative group overflow-hidden rounded-lg shadow h-64 cursor-pointer">
                       {/* Default Image */}
                       <img
-                        src={b.img}
+                        src={b.image?.url || "/home/card_img_1.png"}
                         alt={b.title}
                         className="w-full h-full  rounded-lg transition-opacity duration-500 group-hover:opacity-0"
                       />
                       {/* Hover Image */}
                       <img
-                        src="/home/card_img_1.png"
+                        src={b.image?.url || "/home/card_img_1.png"}
                         alt={b.title}
                         className="absolute top-0 left-0 w-full h-full object-cover rounded-lg opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                       />
@@ -504,9 +537,7 @@ export default function Home() {
   "
                       >
                         <p className="text-white text-sm text-center transform translate-y-12 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                          הספר מספר סיפור של ספר אשר מספר סיפור. הספר מספר סיפור
-                          של ספר אשר מספר סיפור. הספר מספר סיפור של ספר אשר מספר
-                          סיפור.
+                          {b.description || ""}
                         </p>
                       </div>
                     </div>

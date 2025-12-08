@@ -1,28 +1,31 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 interface SlideItem {
   id: number;
+  title: string;
   image: string;
+  description: string;
 }
 
-const slides: SlideItem[] = [
-  {
-    id: 1,
-
-    image: "/images/Articles-3.png",
-  },
-  {
-    id: 2,
-    image: "/images/Articles-2.png",
-  },
-  {
-    id: 3,
-    image: "/images/Articles-1.png",
-  },
-];
-
 const ArticlesSlider: React.FC = () => {
+  const [slides, setSlides] = useState<SlideItem[]>([]);
+
+  useEffect(() => {
+    fetch('/data/articles.json')
+      .then(res => res.json())
+      .then(data => setSlides(data))
+      .catch(error => {
+        console.error('Error loading articles:', error);
+        // Fallback data
+        setSlides([
+          { id: 1, title: "מאמר 1", image: "/images/Articles-3.png", description: "" },
+          { id: 2, title: "מאמר 2", image: "/images/Articles-2.png", description: "" },
+          { id: 3, title: "מאמר 3", image: "/images/Articles-1.png", description: "" },
+        ]);
+      });
+  }, []);
+  
   return (
     <div className="w-full mt-[40px] md:mt-[70px] mb-[40px] md:mb-[70px]" dir="rtl">
       {/* Title */}

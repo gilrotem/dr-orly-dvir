@@ -1,44 +1,42 @@
+import { useEffect, useState } from "react";
 
+interface Publication {
+  id: number;
+  year: string;
+  title: string;
+  subtitle: string;
+  downloadLink: string;
+}
 
 const PublicationsTimeline = () => {
-  const publications = [
-    {
-      year: 2020,
-      title:
-        "תכנית מבוקרת נגדית, חזרה על המסר - תגובת הציבור להודעות אזהרה במשך הגבורה, שפסטפם פרסומים פוליטיים",
-      subtitle: "דבר, א. | מהדורת כזגזתק, 2-3 (229-232)",
-    },
-    {
-      year: 2013,
-      title: "תכנית מבוקרת נגדית, חזרה למסר - תגובת הציבור להודעות אזהרה במשך",
-      subtitle:
-        "דבר, א. (ושלום) | האזנות בריכז הפגנסן להכתבה שברכה להודעה משב כזהרה והזפצרות למסר...",
-    },
-    {
-      year: 2012,
-      title:
-        "מהנגשת שיע, תפוקת שבדדים שקפוזיה בצוד אגודתם במגוונת לגלמים ובחגר בבסיון",
-      subtitle: "דבר, א. ודוד, ה. | וסמיס (38) 136, (111-132)",
-    },
-    {
-      year: 2010,
-      title:
-        "האגודות שב תכונת הדעות ומבקרת הגדים עם בנט שיב לקיה שפספיסטת והממצונים במגוונת",
-      subtitle: "דבר, א. ודוד, ה. | הפמסטיפט, ח. | וסמיס (32) 110, (87-110)",
-    },
-    {
-      year: 2010,
-      title:
-       "משכל נשיס במבספקט ד. ק. ר - שיט מעגלים בקבץ",
-      subtitle: "דבר, א. | גובסקון לגמה היו-מוחיוברקלי- (20-21)",
-    },
-    {
-      year: 2007,
-      title:
-        "תילדות עבבסט והתעתת עובדאות, שקורוא, חוא אספד סגססת נבגזכת סנטת, הדחשת לזהן בבית...",
-      subtitle: "דבר, א. | שבולוז חסותור - אוניברסיטת בן-אזיש",
-    },
-  ];
+  const [publications, setPublications] = useState<Publication[]>([]);
+
+  useEffect(() => {
+    fetch('/data/publications.json')
+      .then(res => res.json())
+      .then(data => setPublications(data))
+      .catch(error => {
+        console.error('Error loading publications:', error);
+        // Fallback data
+        setPublications([
+          {
+            id: 1,
+            year: "2020",
+            title: "תכנית מבוקרת נגדית, חזרה על המסר - תגובת הציבור להודעות אזהרה במשך הגבורה",
+            subtitle: "דביר, א. | מהדורת כתב עת, 2-3 (229-232)",
+            downloadLink: "#"
+          },
+          {
+            id: 2,
+            year: "2013",
+            title: "תכנית מבוקרת נגדית, חזרה למסר - תגובת הציבור להודעות אזהרה במשך",
+            subtitle: "דביר, א. (עורכת) | האתגרים בתיכון הפנימייתי",
+            downloadLink: "#"
+          }
+        ]);
+      });
+  }, []);
+  
   return (
     <div
       className="min-h-screen   px-[18px] sm:px-[40px] md:px[60px] lg:px-[150px]"
