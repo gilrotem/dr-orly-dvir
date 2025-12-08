@@ -2,7 +2,6 @@ services:
   - type: web
     name: dr-orly-dvir-website
     env: static
-    rootDir: psoychotherpy
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     headers:
